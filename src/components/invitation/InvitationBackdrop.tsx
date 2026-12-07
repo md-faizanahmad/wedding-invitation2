@@ -5,19 +5,19 @@ export default function InvitationBackdrop() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       {/* Base garden atmosphere */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#e8ddc8] via-[#f5eddf] to-[#9ca486]" />
+      <div className="absolute inset-0 bg-linear-to-b from-[#e8ddc8] via-[#f5eddf] to-[#9ca486]" />
 
       {/* Champagne curtains */}
-      <div className="absolute -left-[12%] -top-[5%] h-[75%] w-[38%] rounded-b-[50%] bg-gradient-to-r from-[#9f8061] via-[#d8c2a0] to-[#b69a78] shadow-[12px_10px_35px_rgba(76,55,36,0.15)]" />
+      <div className="absolute left-[-12%] top-[-5%] h-[75%] w-[38%] rounded-b-[50%] bg-linear-to-r from-[#9f8061] via-[#d8c2a0] to-[#b69a78] shadow-[12px_10px_35px_rgba(76,55,36,0.15)]" />
 
-      <div className="absolute -right-[12%] -top-[5%] h-[75%] w-[38%] rounded-b-[50%] bg-gradient-to-l from-[#9f8061] via-[#d8c2a0] to-[#b69a78] shadow-[-12px_10px_35px_rgba(76,55,36,0.15)]" />
+      <div className="absolute right-[-12%] top-[-5%] h-[75%] w-[38%] rounded-b-[50%] bg-linear-to-l from-[#9f8061] via-[#d8c2a0] to-[#b69a78] shadow-[-12px_10px_35px_rgba(76,55,36,0.15)]" />
 
       {/* Central garden arch */}
-      <div className="absolute left-1/2 top-[8%] h-[48%] w-[78%] max-w-[620px] -translate-x-1/2 rounded-t-full border-[10px] border-[#a8a184]/70 bg-gradient-to-b from-[#dce0ce] to-[#f2eadc] shadow-inner sm:border-[14px]" />
+      <div className="absolute left-1/2 top-[8%] h-[48%] w-[78%] max-w-155 -translate-x-1/2 rounded-t-full border-10 border-[#a8a184]/70 bg-linear-to-b from-[#dce0ce] to-[#f2eadc] shadow-inner sm:border-14" />
 
       {/* Garden foliage */}
-      <div className="absolute -bottom-16 -left-10 h-48 w-[55%] rounded-[50%] bg-gradient-to-t from-[#526448] to-[#8d9a77]" />
-      <div className="absolute -bottom-16 -right-10 h-48 w-[55%] rounded-[50%] bg-gradient-to-t from-[#526448] to-[#8d9a77]" />
+      <div className="absolute -bottom-16 -left-10 h-48 w-[55%] rounded-[50%] bg-linear-to-t from-[#526448] to-[#8d9a77]" />
+      <div className="absolute -bottom-16 -right-10 h-48 w-[55%] rounded-[50%] bg-linear-to-t from-[#526448] to-[#8d9a77]" />
 
       {/* Fountain silhouette */}
       <div className="absolute bottom-[9%] left-1/2 flex -translate-x-1/2 flex-col items-center opacity-70">
