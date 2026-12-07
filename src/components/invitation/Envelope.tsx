@@ -1,3 +1,5 @@
+import FloralDecoration from "./FloralDecoration";
+
 interface EnvelopeProps {
   isOpen: boolean;
   onOpen: () => void;
@@ -5,76 +7,60 @@ interface EnvelopeProps {
 
 export default function Envelope({ isOpen, onOpen }: EnvelopeProps) {
   return (
-    <div
-      className="relative isolate aspect-[1.5/1] w-full [perspective:1000px]"
-      aria-label="Wedding invitation envelope"
-    >
-      {/* Envelope back */}
-      <div className="absolute inset-0 z-0 border border-[#c3c8a9] bg-[#e6e3ce] shadow-[0_25px_60px_rgba(25,35,20,0.25)]" />
+    <div className="relative mx-auto aspect-9/16 w-full max-w-90 perspective-[1400px]">
+      {/* Interior visible behind the doors */}
+      <div className="absolute inset-0 bg-[#e9ddc7]" />
 
-      {/* Invitation letter */}
+      {/* Left door */}
       <div
-        className={`
-          absolute left-[8%] top-[5%] z-[1]
-          flex h-[88%] w-[84%]
-          flex-col items-center justify-center
-          bg-[#fbf8ef] text-center
-          transition-transform duration-1000 ease-in-out
-          ${isOpen ? "-translate-y-[65%]" : "translate-y-0"}
-        `}
+        className={`absolute inset-y-0 left-0 z-20 w-1/2 overflow-hidden border-r border-[#d4cbb0]/70 bg-linear-to-br from-[#858c70] via-[#737d61] to-[#56634d] shadow-inner transition-transform duration-1600 ease-in-out transform-3d ${
+          isOpen ? "transform-[rotateY(-105deg)]" : "transform-[rotateY(0deg)]"
+        }`}
+        style={{ transformOrigin: "left center" }}
       >
-        <span className="font-heading text-2xl text-primary-dark">
-          Wedding Invitation
-        </span>
-
-        <span className="mt-2 text-xs tracking-[0.2em] text-muted">
-          TOGETHER WITH OUR FAMILIES
-        </span>
+        <div className="absolute inset-2 border border-[#c6c2a0]/40" />
+        <FloralDecoration className="absolute -left-8 top-10 w-40 rotate-[-15deg] opacity-40" />
+        <FloralDecoration
+          flip
+          className="absolute -bottom-8 -right-10 w-40 rotate-180 opacity-40"
+        />
       </div>
 
-      {/* Envelope front panels */}
-      <div className="absolute inset-0 z-[3] overflow-hidden">
-        <div className="absolute inset-0 [clip-path:polygon(0_0,54%_50%,0_100%)] bg-[#c3c9a9]" />
-
-        <div className="absolute inset-0 [clip-path:polygon(100%_0,46%_50%,100%_100%)] bg-[#b2bb97]" />
-
-        <div className="absolute inset-0 [clip-path:polygon(0_100%,50%_47%,100%_100%)] bg-gradient-to-br from-[#dce0c4] to-[#aab391]" />
+      {/* Right door */}
+      <div
+        className={`absolute inset-y-0 right-0 z-20 w-1/2 overflow-hidden bg-linear-to-bl from-[#858c70] via-[#737d61] to-[#56634d] shadow-inner transition-transform duration-1600 ease-in-out transform-3d ${
+          isOpen ? "transform-[rotateY(105deg)]" : "transform-[rotateY(0deg)]"
+        }`}
+        style={{ transformOrigin: "right center" }}
+      >
+        <div className="absolute inset-2 border border-[#c6c2a0]/40" />
+        <FloralDecoration
+          flip
+          className="absolute -right-8 top-10 w-40 rotate-15 opacity-40"
+        />
+        <FloralDecoration className="absolute -bottom-8 -left-10 w-40 rotate-180 opacity-40" />
       </div>
 
-      {/* Wax seal */}
+      {/* Centre opening plaque */}
       <button
         type="button"
         onClick={onOpen}
         disabled={isOpen}
-        aria-label="Open wedding invitation"
-        className={`
-          absolute left-1/2 top-1/2 z-[5]
-          grid size-[62px] -translate-x-1/2 -translate-y-1/2
-          place-items-center rounded-full
-          border border-[#b5a077]
-          bg-[radial-gradient(circle_at_35%_30%,#d5c39a,#9d8050)]
-          text-2xl text-[#fff9e9]
-          shadow-md transition-all duration-300
-          hover:scale-105
-          disabled:pointer-events-none
-          ${isOpen ? "scale-50 opacity-0" : "scale-100 opacity-100"}
-        `}
+        aria-label="Tap to open wedding invitation"
+        className={`absolute left-1/2 top-1/2 z-30 flex min-h-28 min-w-28 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center border-2 border-[#c7aa83] bg-[#f3e7d3] px-5 py-4 text-[#766447] shadow-[0_5px_20px_rgba(35,30,20,0.25)] transition-all duration-500 ${
+          isOpen ? "scale-75 opacity-0" : "scale-100 opacity-100"
+        }`}
+        style={{
+          clipPath:
+            "polygon(50% 0%, 62% 5%, 75% 2%, 82% 13%, 95% 20%, 92% 35%, 100% 50%, 92% 65%, 95% 80%, 82% 87%, 75% 98%, 62% 95%, 50% 100%, 38% 95%, 25% 98%, 18% 87%, 5% 80%, 8% 65%, 0% 50%, 8% 35%, 5% 20%, 18% 13%, 25% 2%, 38% 5%)",
+        }}
       >
-        ♥
+        <span className="font-heading text-lg italic">✦</span>
+        <span className="mt-1 font-heading text-sm tracking-widest">
+          TAP TO OPEN
+        </span>
+        <span className="mt-1 font-heading text-lg">❀</span>
       </button>
-
-      {/* Envelope flap */}
-      <div
-        className={`
-          absolute inset-0 z-[4]
-          origin-top
-          [clip-path:polygon(0_0,100%_0,50%_57%)]
-          bg-gradient-to-br from-[#e4e6d0] to-[#aab391]
-          [backface-visibility:hidden]
-          transition-transform duration-700 ease-in-out
-          ${isOpen ? "[transform:rotateX(180deg)]" : "[transform:rotateX(0deg)]"}
-        `}
-      />
     </div>
   );
 }
