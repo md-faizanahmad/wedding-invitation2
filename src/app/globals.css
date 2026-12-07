@@ -163,3 +163,123 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 900ms ease-out both;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-600 {
+  animation-delay: 600ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes fountain-ripple {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes fountain-waterfall {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes fountain-droplets {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes stage-flower-sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.fountain-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fountain-ripple 2.5s ease-out infinite;
+}
+
+.fountain-ripple-delay {
+  animation-delay: 1.25s;
+}
+
+.fountain-waterfall {
+  animation: fountain-waterfall 1.5s ease-in-out infinite;
+}
+
+.fountain-droplets {
+  animation: fountain-droplets 1.8s ease-in-out infinite;
+}
+
+.stage-flower {
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: stage-flower-sway 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fountain-ripple,
+  .fountain-waterfall,
+  .fountain-droplets,
+  .stage-flower {
+    animation: none !important;
+  }
+}
