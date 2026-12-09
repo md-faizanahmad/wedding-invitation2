@@ -12,13 +12,13 @@ export default function InvitationReveal() {
 
   return (
     // <main className="relative  z-10 mx-auto flex min-h-svh w-full max-w-97.5 flex-col items-center justify-center px-5 py-16 text-center sm:px-7">
-    <main className="relative z-10 mx-auto flex min-h-svh w-full max-w-[390px] flex-col items-center justify-center overflow-hidden bg-[#e5e1d2] shadow-[0_0_35px_rgba(70,65,43,0.18),inset_1px_0_8px_rgba(255,255,255,0.45),inset_-1px_0_8px_rgba(80,65,40,0.10)] text-center">
+    <main className="relative z-10 mx-auto flex min-h-svh w-full max-w-97.5 flex-col items-center justify-center overflow-hidden bg-[#e5e1d2] shadow-[0_0_35px_rgba(70,65,43,0.18),inset_1px_0_8px_rgba(255,255,255,0.45),inset_-1px_0_8px_rgba(80,65,40,0.10)] text-center">
       <WeddingStage />
       <CurtainReveal />
 
       {/* Main invitation */}
       {/* <section className="relative z-10 mx-auto flex min-h-svh w-full max-w-97.5 flex-col items-center justify-center px-5 py-16 text-center"> */}
-      <section className="relative z-10 mx-auto flex min-h-svh w-full flex-col items-center justify-center border-x border-[#d5c4a2] bg-gradient-to-r from-[#f0e4d0] via-[#fff8eb] to-[#f0e4d0] px-5 py-16 text-center shadow-[inset_8px_0_14px_-12px_rgba(80,60,30,0.45),inset_-8px_0_14px_-12px_rgba(80,60,30,0.45)]">
+      <section className="relative z-10 mx-auto flex min-h-svh w-full flex-col items-center justify-center border-x border-[#d5c4a2] bg-linear-to-r from-[#f0e4d0] via-[#fff8eb] to-[#f0e4d0] px-5 py-16 text-center shadow-[inset_8px_0_14px_-12px_rgba(80,60,30,0.45),inset_-8px_0_14px_-12px_rgba(80,60,30,0.45)]">
         <p className="font-heading text-lg italic text-[#746044]">
           We&apos;re getting married
         </p>
@@ -47,7 +47,7 @@ export default function InvitationReveal() {
             <p className="font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-[#806b49]">
               {families.bride.label}
             </p>
-            <p className="mt-2 break-words font-heading text-sm italic leading-6 text-[#554d3d] sm:text-base">
+            <p className="mt-2 wrap-break-word font-heading text-sm italic leading-6 text-[#554d3d] sm:text-base">
               {families.bride.names}
             </p>
           </div>
@@ -56,7 +56,7 @@ export default function InvitationReveal() {
             <p className="font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-[#806b49]">
               {families.groom.label}
             </p>
-            <p className="mt-2 break-words font-heading text-sm italic leading-6 text-[#554d3d] sm:text-base">
+            <p className="mt-2 wrap-break-word font-heading text-sm italic leading-6 text-[#554d3d] sm:text-base">
               {families.groom.names}
             </p>
           </div>
@@ -87,7 +87,7 @@ export default function InvitationReveal() {
       </section>
 
       {/* Ceremony details */}
-      <section className="relative z-10 mx-auto flex min-h-[75svh] w-full max-w-[390px] flex-col items-center justify-center px-5 py-20 text-center sm:px-7">
+      <section className="relative z-10 mx-auto flex min-h-[75svh] w-full max-w-97.5 flex-col items-center justify-center px-5 py-20 text-center sm:px-7">
         <p className="font-body text-[10px] font-semibold uppercase tracking-[0.25em] text-[#806b49]">
           Save the date
         </p>
@@ -112,7 +112,7 @@ export default function InvitationReveal() {
           {event.venue}
         </h3>
 
-        <p className="mt-3 max-w-[260px] font-body text-sm leading-7 text-[#514a3b]">
+        <p className="mt-3 max-w-65 font-body text-sm leading-7 text-[#514a3b]">
           {event.address}
         </p>
 
