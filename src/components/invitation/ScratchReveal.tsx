@@ -15,7 +15,7 @@ export default function ScratchReveal() {
   } = useScratchReveal();
 
   return (
-    <section className="flex min-h-[85svh] flex-col items-center justify-center bg-[#f8f2e8] px-6 py-10 text-center">
+    <section className="flex min-h-[85svh] flex-col items-center justify-center bg-[#f8f2e8] px-6 py-5 text-center">
       <p className="font-body text-[10px] font-semibold uppercase tracking-[0.3em] text-[#806b49]">
         A little surprise awaits
       </p>
@@ -28,7 +28,7 @@ export default function ScratchReveal() {
         Gently rub the golden heart with your finger to discover your surprise.
       </p>
 
-      <div className="relative mt-8 aspect-square w-full max-w-[290px]">
+      <div className="relative mt-8 aspect-square w-full max-w-72.5">
         {/* Hidden message */}
         <div className="absolute inset-0 flex flex-col items-center justify-center px-10">
           <span className="text-3xl text-[#a17d43]">♥</span>
