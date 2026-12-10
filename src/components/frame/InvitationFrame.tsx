@@ -11,7 +11,7 @@ export default function InvitationFrame({
   footer,
 }: InvitationFrameProps) {
   return (
-    <section className="relative isolate mx-auto flex min-h-svh w-full max-w-[480px] flex-col overflow-hidden bg-[#fffaf0]">
+    <section className="relative isolate mx-auto flex min-h-svh w-full max-w-120 flex-col overflow-hidden bg-[#fffaf0]">
       {/* Invitation background */}
       <div className="pointer-events-none absolute inset-0 z-0 bg-[#fffaf0]" />
 
