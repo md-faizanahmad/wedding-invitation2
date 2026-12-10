@@ -6,6 +6,7 @@ import WeddingCountdown from "./WeddingCountdown";
 import VenueSection from "./VenueSection";
 import EventSchedule from "./EventSchedule";
 import RSVPSection from "./RSVPSection";
+import Image from "next/image";
 
 export default function InvitationReveal() {
   const { couple, event, messages, families } = invitation;
@@ -18,76 +19,100 @@ export default function InvitationReveal() {
 
       {/* Main invitation */}
       {/* <section className="relative z-10 mx-auto flex min-h-svh w-full max-w-97.5 flex-col items-center justify-center px-5 py-16 text-center"> */}
-      <section className="relative z-10 mx-auto flex min-h-svh w-full flex-col items-center justify-center border-x border-[#d5c4a2] bg-linear-to-r from-[#f0e4d0] via-[#fff8eb] to-[#f0e4d0] px-5 py-16 text-center shadow-[inset_8px_0_14px_-12px_rgba(80,60,30,0.45),inset_-8px_0_14px_-12px_rgba(80,60,30,0.45)]">
-        <p className="font-heading text-lg italic text-[#746044]">
-          We&apos;re getting married
-        </p>
 
-        <div className="my-5 flex items-center gap-3">
-          <span className="h-px w-12 bg-[#ad956b]" />
-          <span className="text-sm text-[#a17d43]">♥</span>
-          <span className="h-px w-12 bg-[#ad956b]" />
+      <section className="relative isolate flex min-h-svh w-full flex-col items-center justify-center overflow-hidden border-x border-[#cbb995] px-5 py-16 text-center">
+        {/* Courtyard background */}
+        {/* Courtyard background */}
+        <div className="absolute inset-0 -z-20">
+          <Image
+            src="/images/fountain.png"
+            alt="Elegant wedding courtyard with a fountain and floral garden"
+            fill
+            priority
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="object-cover object-center"
+          />
         </div>
 
-        <h1 className="font-heading text-4xl font-semibold italic text-[#3f4937] sm:text-5xl">
-          {couple.firstName}
-        </h1>
+        {/* Soft ivory overlay for readability */}
+        <div className="absolute inset-0 -z-10 bg-[#fffaf0]/55" />
 
-        <span className="my-3 font-heading text-2xl italic text-[#a17d43]">
-          &
-        </span>
-
-        <h2 className="font-heading text-5xl font-semibold italic text-[#3f4937]">
-          {couple.secondName}
-        </h2>
-
-        {/* Family details */}
-        <div className="mt-8 grid w-full grid-cols-2 gap-4 sm:gap-5">
-          <div className="min-w-0">
-            <p className="font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-[#806b49]">
-              {families.bride.label}
-            </p>
-            <p className="mt-2 wrap-break-word font-heading text-sm italic leading-6 text-[#554d3d] sm:text-base">
-              {families.bride.names}
-            </p>
-          </div>
-
-          <div className="min-w-0">
-            <p className="font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-[#806b49]">
-              {families.groom.label}
-            </p>
-            <p className="mt-2 wrap-break-word font-heading text-sm italic leading-6 text-[#554d3d] sm:text-base">
-              {families.groom.names}
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-8 space-y-2 font-heading text-base italic text-[#625640]">
-          <p>{messages.invitation}</p>
-          <p>{messages.request}</p>
-        </div>
-
-        <div className="mt-8 space-y-2 font-body text-xs tracking-[0.08em] text-[#514a3b]">
-          <p className="font-bold uppercase text-[#46513c]">{event.date}</p>
-          <p>{event.time}</p>
-          <p className="pt-3 font-bold uppercase text-[#46513c]">
-            {event.venue}
+        {/* Content */}
+        <div className="relative z-10 mx-auto w-full max-w-md">
+          <p className="font-heading text-lg italic text-[#596044]">
+            We&apos;re getting married
           </p>
-          <p className="normal-case tracking-normal">{event.address}</p>
+
+          <div className="my-5 flex items-center justify-center gap-3">
+            <span className="h-px w-12 bg-[#a68b5d]" />
+            <span className="text-sm text-[#a17d43]">♥</span>
+            <span className="h-px w-12 bg-[#a68b5d]" />
+          </div>
+
+          <h1 className="font-heading text-4xl font-semibold italic text-[#35432f] sm:text-5xl">
+            {couple.firstName}
+          </h1>
+
+          <span className="my-3 block font-heading text-2xl italic text-[#a17d43]">
+            &
+          </span>
+
+          <h2 className="font-heading text-5xl font-semibold italic text-[#35432f]">
+            {couple.secondName}
+          </h2>
+
+          {/* Family details */}
+          <div className="mt-8 grid w-full grid-cols-2 gap-4 sm:gap-5">
+            <div className="min-w-0">
+              <p className="font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-[#68583e]">
+                {families.bride.label}
+              </p>
+              <p className="mt-2 wrap-break-word font-heading text-sm italic leading-6 text-[#494536] sm:text-base">
+                {families.bride.names}
+              </p>
+            </div>
+
+            <div className="min-w-0">
+              <p className="font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-[#68583e]">
+                {families.groom.label}
+              </p>
+              <p className="mt-2 wrap-break-word font-heading text-sm italic leading-6 text-[#494536] sm:text-base">
+                {families.groom.names}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8 space-y-2 font-heading text-base italic text-[#514b3b]">
+            <p>{messages.invitation}</p>
+            <p>{messages.request}</p>
+          </div>
+
+          {/* Event details */}
+          <div className="mt-8 space-y-2 font-body text-xs tracking-[0.08em] text-[#494536]">
+            <p className="font-bold uppercase text-[#35432f]">{event.date}</p>
+            <p>{event.time}</p>
+            <p className="pt-3 font-bold uppercase text-[#35432f]">
+              {event.venue}
+            </p>
+            <p className="normal-case tracking-normal">{event.address}</p>
+          </div>
+
+          <p className="mt-8 font-heading text-lg italic text-[#514b3b]">
+            {messages.closing}
+          </p>
+
+          <span className="mt-10 block animate-bounce text-xl text-[#9b7843]">
+            ↓
+          </span>
+
+          <p className="mt-2 font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-[#596044]">
+            Scroll for details
+          </p>
         </div>
-
-        <p className="mt-8 font-heading text-lg italic text-[#625640]">
-          {messages.closing}
-        </p>
-
-        <span className="mt-12 animate-bounce text-xl text-[#a17d43]">↓</span>
-        <p className="mt-2 font-body text-[10px] font-semibold uppercase tracking-[0.2em] text-[#746044]">
-          Scroll for details
-        </p>
       </section>
 
       {/* Ceremony details */}
-      <section className="relative z-10 mx-auto flex min-h-[75svh] w-full max-w-97.5 flex-col items-center justify-center px-5 py-20 text-center sm:px-7">
+      <section className="relative z-10 mx-auto flex min-h-[75svh] w-full max-w-97.5 flex-col items-center justify-center px-5 py-5 text-center sm:px-7">
         <p className="font-body text-[10px] font-semibold uppercase tracking-[0.25em] text-[#806b49]">
           Save the date
         </p>
