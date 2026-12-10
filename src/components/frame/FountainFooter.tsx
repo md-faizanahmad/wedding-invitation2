@@ -2,12 +2,12 @@ import Image from "next/image";
 
 export default function FountainFooter() {
   return (
-    <div className="relative mx-auto mt-5 h-31.25 w-full max-w-60">
+    <div className="relative mx-auto  h-41.25 w-full max-w-60">
       <Image
-        src="/images/fountain.png"
+        src="/images/fountain1.png"
         alt="Decorative wedding garden fountain"
         fill
-        sizes="240px"
+        sizes="400px"
         className="object-contain object-bottom"
       />
     </div>
